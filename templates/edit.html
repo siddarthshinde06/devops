@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Edit Student{% endblock %}
+
+{% block content %}
+<h1>Edit Student</h1>
+<form method="post" class="form">
+    <label>Name
+        <input type="text" name="name" value="{{ student.name }}" required>
+    </label>
+    <label>Roll Number
+        <input type="text" name="roll_number" value="{{ student.roll_number }}" required>
+    </label>
+    <div class="grade-inputs">
+        <label>Math
+            <input type="number" name="math" min="0" max="100" step="0.1" value="{{ student.math }}" required>
+        </label>
+        <label>Science
+            <input type="number" name="science" min="0" max="100" step="0.1" value="{{ student.science }}" required>
+        </label>
+        <label>English
+            <input type="number" name="english" min="0" max="100" step="0.1" value="{{ student.english }}" required>
+        </label>
+    </div>
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Update Student</button>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+{% endblock %}
